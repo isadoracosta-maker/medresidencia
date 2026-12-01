@@ -1,0 +1,333 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#45634e"><title>MedResidência</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><style>
+:root{--bg:#f6f5ee;--card:#fff;--ink:#253b2d;--muted:#687469;--line:#dce3d8;--green:#45634e;--pale:#e7eee3;--bad:#9b413d;--shadow:0 3px 18px #263d2310}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}header{background:var(--green);color:white;padding:20px max(20px,calc((100vw - 740px)/2));display:flex;justify-content:space-between;gap:12px;align-items:center}header h1{font-size:23px;margin:0;letter-spacing:-.7px}header small{opacity:.86}main{max-width:780px;margin:auto;padding:20px 16px 112px}h2{font-size:24px;margin:0 0 12px;letter-spacing:-.5px}h3{font-size:18px;margin:4px 0 12px}.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:14px;box-shadow:var(--shadow)}.hero{background:var(--pale);border:0}.muted,small{color:var(--muted)}header small{color:#fff}button,select,input,textarea{font:inherit}button{border:0;background:var(--green);color:#fff;padding:11px 15px;border-radius:11px;cursor:pointer;font-weight:650;min-height:44px}button.alt{background:var(--pale);color:var(--ink)}button.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:default}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{border:1px solid var(--line);padding:13px;border-radius:13px;background:var(--card)}.stat strong{display:block;font-size:27px;line-height:1.3}.stat small{display:block;font-size:12px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.full{width:100%}.bar{height:9px;background:var(--line);border-radius:20px;overflow:hidden}.bar i{display:block;background:var(--green);height:100%;border-radius:20px}.line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0}.tag{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--pale);font-size:12px;font-weight:650}.field{display:block;font-size:13px;color:var(--muted);margin:9px 0}select,input[type=number],input[type=text],textarea{display:block;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:4px}textarea{min-height:100px}nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:2px;padding:6px 3px calc(6px + env(safe-area-inset-bottom));z-index:2}nav button{background:none;color:var(--muted);font-weight:550;flex:1;max-width:145px;min-width:0;padding:6px 1px;font-size:11px;border-radius:9px}nav button.active{background:var(--pale);color:var(--green)}nav span{display:block;font-size:21px;line-height:1.3}.option{width:100%;text-align:left;margin:6px 0;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:450}.option.selected{border:2px solid var(--green);background:var(--pale)}.option.correct{border:2px solid #497c55;background:#e1eee3;color:#244f31}.option.wrong{border:2px solid #b86d65;background:#fae6e3;color:#80382f}.good{color:var(--green)}.bad{color:var(--bad)}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.day{border-radius:6px;min-height:32px;display:grid;place-items:center;font-size:12px;background:var(--pale)}.day.none{background:#edf0ea;color:#697169}.day.low{background:#c8dac3}.day.high{background:var(--green);color:white}.flash{min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--pale);border-radius:15px;padding:25px;cursor:pointer;white-space:pre-wrap}.flash strong{font-size:23px}.notice{font-size:13px;padding:10px;background:var(--pale);border-radius:9px}.danger{color:var(--bad)}.rating{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.rating button{padding:8px 3px;font-size:13px}.rating button:first-child{background:#a6534b}.rating button:nth-child(2){background:#9c743e}.section{margin-bottom:14px}a{color:var(--green)}pre{white-space:pre-wrap;word-break:break-word;font-size:12px}.item{padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}@media(prefers-color-scheme:dark){:root{--bg:#202922;--card:#29372c;--ink:#edf0e8;--muted:#b6c4b5;--line:#46584a;--green:#65896c;--pale:#354a39;--bad:#f0a29c}.day.none{background:#364237;color:#bbc7bb}.day.low{background:#527858}.option.correct{background:#294b32;color:#e2f2e5}.option.wrong{background:#582e2a;color:#ffe1dc}}@media(max-width:360px){.rating{grid-template-columns:repeat(2,1fr)}nav button{font-size:10px}}
+</style></head><body><header><div><h1>✚ MedResidência</h1><small>Seu estudo, sua evolução.</small></div><div id="status">Abrindo…</div></header><main id="main" aria-live="polite">Carregando…</main><nav id="nav"></nav><input type="file" id="importFile" accept=".json,.csv,.tsv,.txt,.zip" hidden><script id="seed" type="application/json">{
+  "questions": [
+    {
+      "id": "mr-q1",
+      "area": "Preventiva",
+      "topic": "Violência infantil",
+      "difficulty": "Média",
+      "stem": "Durante visita domiciliar, uma agente de saúde identifica hematomas e pequenas queimaduras em uma criança de 4 anos. Há suspeita de maus-tratos, ainda sem confirmação. Qual é a conduta da equipe?",
+      "options": [
+        "Notificar a suspeita e comunicar o Conselho Tutelar.",
+        "Aguardar confirmação judicial para notificar.",
+        "Apenas orientar a família sobre puericultura.",
+        "Manter sigilo e aguardar nova visita."
+      ],
+      "answer": 0,
+      "explanation": "A suspeita de violência contra criança já exige notificação e comunicação ao Conselho Tutelar, além de avaliação e proteção da criança.",
+      "comments": [
+        "A suspeita é suficiente para iniciar a proteção.",
+        "Não se deve esperar confirmação judicial.",
+        "Puericultura isolada não atende à situação de risco.",
+        "O sigilo não impede as comunicações obrigatórias."
+      ],
+      "source": "Adaptada de tema do PDF 2000questões-todasareas-sortidas-estrategiamed.pdf, questão 1; adaptação e comentários próprios. Referência de estudo: ECA, art. 13."
+    },
+    {
+      "id": "mr-q2",
+      "area": "Pediatria",
+      "topic": "Puberdade precoce",
+      "difficulty": "Fácil",
+      "stem": "Menina apresenta desenvolvimento puberal precoce de origem central. Qual é a etiologia mais frequentemente encontrada no sexo feminino?",
+      "options": [
+        "Hamartoma hipotalâmico",
+        "Tumor hipofisário",
+        "Idiopática",
+        "Infecção congênita"
+      ],
+      "answer": 2,
+      "explanation": "A puberdade precoce central em meninas é frequentemente idiopática. A investigação de causas orgânicas depende do contexto clínico.",
+      "comments": [
+        "É uma causa orgânica possível, mas menos frequente.",
+        "É causa possível, não a predominante.",
+        "É a etiologia mais frequente nesse grupo.",
+        "Não é a causa habitual."
+      ],
+      "source": "Adaptada de tema do PDF 2000questões-todasareas-sortidas-estrategiamed.pdf, questão 2; adaptação e comentários próprios."
+    },
+    {
+      "id": "mr-q3",
+      "area": "Clínica Médica",
+      "topic": "Bacteriúria assintomática",
+      "difficulty": "Média",
+      "stem": "Mulher adulta, não gestante, sem sintomas urinários e sem procedimento urológico invasivo programado, apresenta urocultura positiva para E. coli. Qual a conduta?",
+      "options": [
+        "Não tratar com antibiótico.",
+        "Prescrever antibiótico oral.",
+        "Prescrever antibiótico intravenoso.",
+        "Solicitar tomografia de rotina."
+      ],
+      "answer": 0,
+      "explanation": "Bacteriúria assintomática geralmente não deve ser tratada em mulheres não gestantes. Exceções importantes incluem gestação e procedimentos endourológicos com trauma de mucosa.",
+      "comments": [
+        "Evita antibiótico desnecessário e resistência.",
+        "Não há indicação clínica nesse cenário.",
+        "Não há evidência de infecção sistêmica.",
+        "Imagem não é indicada rotineiramente."
+      ],
+      "source": "Adaptada de tema do PDF 2000questões-todasareas-sortidas-estrategiamed.pdf, questão 4; adaptação e comentários próprios. Referência de estudo: diretriz IDSA de bacteriúria assintomática, 2019."
+    },
+    {
+      "id": "mr-q4",
+      "area": "Cirurgia",
+      "topic": "Via de alimentação",
+      "difficulty": "Média",
+      "stem": "Paciente com sequela neurológica persistente após traumatismo craniano, disfagia grave e necessidade prevista de nutrição enteral prolongada. Qual via deve ser considerada para o acesso enteral de longo prazo, após avaliação individual?",
+      "options": [
+        "Sonda nasal indefinidamente",
+        "Gastrostomia",
+        "Nutrição parenteral obrigatória",
+        "Dieta oral irrestrita"
+      ],
+      "answer": 1,
+      "explanation": "A gastrostomia é opção de acesso enteral prolongado quando o trato gastrointestinal funciona, considerando objetivos de cuidado, riscos e prognóstico. Não elimina o risco de aspiração.",
+      "comments": [
+        "Sonda nasal é mais apropriada para períodos curtos.",
+        "Permite acesso enteral prolongado.",
+        "Não é obrigatória se o trato digestivo funciona.",
+        "Disfagia grave exige avaliação de segurança."
+      ],
+      "source": "Adaptada de tema do PDF 2000questões-todasareas-sortidas-estrategiamed.pdf, questão 12; adaptação e comentários próprios."
+    },
+    {
+      "id": "mr-q5",
+      "area": "Ginecologia e Obstetrícia",
+      "topic": "Endometriose",
+      "difficulty": "Média",
+      "stem": "Mulher de 30 anos com dismenorreia, dispareunia e pequeno endometrioma ovariano típico ao ultrassom, sem desejo gestacional imediato nem sinais de complicação. Qual opção inicial é razoável para controle da dor?",
+      "options": [
+        "Tratamento hormonal supressivo, se elegível",
+        "Ooforectomia bilateral imediata",
+        "Antibiótico por 14 dias",
+        "Histerectomia obrigatória"
+      ],
+      "answer": 0,
+      "explanation": "A terapia hormonal, como contraceptivo combinado ou progestagênio, é opção inicial para controle da dor quando não há desejo imediato de gestação e não existem contraindicações.",
+      "comments": [
+        "É uma opção conservadora para sintomas.",
+        "Não é a conduta inicial rotineira.",
+        "Endometriose não é infecção bacteriana.",
+        "Não é obrigatória."
+      ],
+      "source": "Adaptada de tema do PDF 2000questões-todasareas-sortidas-estrategiamed.pdf, questão 15; adaptação e comentários próprios. Referência de estudo: ESHRE Guideline Endometriosis, 2022."
+    },
+    {
+      "id": "mr-q6",
+      "area": "Preventiva",
+      "topic": "Rastreamento",
+      "difficulty": "Fácil",
+      "stem": "Um teste inicial de rastreamento pretende deixar passar o menor número possível de pessoas que realmente têm a doença. Qual propriedade deve ser elevada?",
+      "options": [
+        "Especificidade",
+        "Valor preditivo positivo",
+        "Razão de verossimilhança negativa",
+        "Sensibilidade"
+      ],
+      "answer": 3,
+      "explanation": "Sensibilidade é a proporção de doentes corretamente identificados pelo teste; maior sensibilidade implica menor proporção de falsos negativos.",
+      "comments": [
+        "Especificidade relaciona-se aos não doentes.",
+        "Depende também da prevalência.",
+        "Uma razão negativa menor é desejável.",
+        "É a medida diretamente relacionada aos falsos negativos."
+      ],
+      "source": "Adaptada de tema do PDF 2000questões-todasareas-sortidas-estrategiamed.pdf, questão 20; adaptação e comentários próprios."
+    },
+    {
+      "id": "mr-q7",
+      "area": "Pediatria",
+      "topic": "Nefrologia",
+      "difficulty": "Média",
+      "stem": "Criança com edema periorbitário, hipertensão e urina escura duas semanas após faringite apresenta síndrome nefrítica. Qual achado no sedimento urinário sugere origem glomerular da hematúria?",
+      "options": [
+        "Cristais de oxalato",
+        "Cilindros hemáticos",
+        "Bacteriúria isolada",
+        "Cilindros hialinos isolados"
+      ],
+      "answer": 1,
+      "explanation": "Cilindros hemáticos sugerem sangramento de origem glomerular, em conjunto com o contexto de síndrome nefrítica.",
+      "comments": [
+        "Cristais não estabelecem hematúria glomerular.",
+        "São característicos de inflamação glomerular.",
+        "Sugere colonização ou infecção, conforme contexto.",
+        "São inespecíficos."
+      ],
+      "source": "Adaptada de tema do PDF 2000questões-todasareas-sortidas-estrategiamed.pdf, questão 11; enunciado refeito sem depender da imagem original; comentários próprios."
+    },
+    {
+      "id": "mr-q8",
+      "area": "Ginecologia e Obstetrícia",
+      "topic": "Eclâmpsia",
+      "difficulty": "Fácil",
+      "stem": "Gestante com pré-eclâmpsia apresenta convulsão generalizada sem outra causa evidente. Qual fármaco é de escolha para tratar e prevenir novas convulsões eclâmpticas?",
+      "options": [
+        "Fenitoína",
+        "Sulfato de magnésio",
+        "Hidralazina",
+        "Furosemida"
+      ],
+      "answer": 1,
+      "explanation": "O sulfato de magnésio é o anticonvulsivante de escolha na eclâmpsia. Controle da pressão e estabilização materna são medidas paralelas.",
+      "comments": [
+        "Não é primeira escolha na eclâmpsia.",
+        "É o tratamento anticonvulsivante preferencial.",
+        "É anti-hipertensivo, não anticonvulsivante.",
+        "É diurético, não tratamento das convulsões."
+      ],
+      "source": "Inédita, estilo residência; referência de estudo: Manual de Gestação de Alto Risco, Ministério da Saúde, 2022."
+    },
+    {
+      "id": "mr-q9",
+      "area": "Clínica Médica",
+      "topic": "Anemia",
+      "difficulty": "Fácil",
+      "stem": "Adulto com anemia microcítica e hipocrômica sem processo inflamatório conhecido. Qual achado laboratorial é mais compatível com deficiência de ferro?",
+      "options": [
+        "Ferritina baixa",
+        "Ferritina muito elevada",
+        "Saturação de transferrina elevada",
+        "VGM elevado"
+      ],
+      "answer": 0,
+      "explanation": "Ferritina baixa indica redução das reservas de ferro. Na presença de inflamação, a ferritina pode estar falsamente normal ou alta.",
+      "comments": [
+        "É um marcador de reserva de ferro reduzida.",
+        "Pode ocorrer em inflamação ou sobrecarga.",
+        "Na deficiência, a saturação tende a cair.",
+        "Microcitose significa VGM baixo."
+      ],
+      "source": "Inédita, estilo residência; comentários próprios."
+    },
+    {
+      "id": "mr-q10",
+      "area": "Cirurgia",
+      "topic": "Trauma",
+      "difficulty": "Média",
+      "stem": "Vítima de trauma apresenta hipotensão, dispneia grave, ausência unilateral de murmúrio vesicular e suspeita clínica forte de pneumotórax hipertensivo. Qual a prioridade?",
+      "options": [
+        "Radiografia antes de qualquer conduta",
+        "Descompressão torácica imediata",
+        "Tomografia antes do tratamento",
+        "Observação clínica"
+      ],
+      "answer": 1,
+      "explanation": "O pneumotórax hipertensivo com instabilidade é diagnóstico clínico e requer descompressão imediata, seguida do manejo definitivo.",
+      "comments": [
+        "A imagem não deve atrasar o tratamento.",
+        "Trata a causa potencialmente fatal.",
+        "O transporte para imagem pode atrasar a intervenção.",
+        "Não é seguro observar um paciente instável."
+      ],
+      "source": "Inédita, estilo residência; comentários próprios."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "mr-f1",
+      "area": "Pediatria",
+      "topic": "Crescimento e desenvolvimento",
+      "front": "Até aproximadamente qual idade o peso de nascimento costuma triplicar?",
+      "back": "Por volta de 12 meses.",
+      "source": "Inspirado no tema do PDF EMR — Crescimento e Desenvolvimento (2022); redação própria."
+    },
+    {
+      "id": "mr-f2",
+      "area": "Pediatria",
+      "topic": "Crescimento e desenvolvimento",
+      "front": "Em quais direções costuma progredir o desenvolvimento motor?",
+      "back": "Cefalocaudal e proximodistal.",
+      "source": "Inspirado no tema do PDF EMR — Crescimento e Desenvolvimento (2022); redação própria."
+    },
+    {
+      "id": "mr-f3",
+      "area": "Pediatria",
+      "topic": "Crescimento e desenvolvimento",
+      "front": "Quais medidas básicas monitoram o crescimento na primeira infância?",
+      "back": "Peso, comprimento/estatura e perímetro cefálico.",
+      "source": "Inspirado no tema do PDF EMR — Crescimento e Desenvolvimento (2022); redação própria."
+    },
+    {
+      "id": "mr-f4",
+      "area": "Pediatria",
+      "topic": "Crescimento e desenvolvimento",
+      "front": "Até que idade o perímetro cefálico é medido rotineiramente na puericultura?",
+      "back": "Em geral, até os 2 anos.",
+      "source": "Inspirado no tema do PDF EMR — Crescimento e Desenvolvimento (2022); redação própria."
+    },
+    {
+      "id": "mr-f5",
+      "area": "Pediatria",
+      "topic": "Crescimento e desenvolvimento",
+      "front": "Quais quatro domínios são avaliados no desenvolvimento infantil?",
+      "back": "Motor, linguagem, social e adaptativo/cognitivo.",
+      "source": "Inspirado no tema do PDF EMR — Crescimento e Desenvolvimento (2022); redação própria."
+    },
+    {
+      "id": "mr-f6",
+      "area": "Pediatria",
+      "topic": "Nefrologia",
+      "front": "Qual fração do complemento costuma cair na GN pós-estreptocócica?",
+      "back": "C3, geralmente de forma transitória.",
+      "source": "Flashcard inédito de revisão, vinculado aos temas estudados."
+    },
+    {
+      "id": "mr-f7",
+      "area": "Preventiva",
+      "topic": "Epidemiologia",
+      "front": "O que mede a sensibilidade?",
+      "back": "Proporção de doentes com teste positivo.",
+      "source": "Flashcard inédito de revisão, vinculado aos temas estudados."
+    },
+    {
+      "id": "mr-f8",
+      "area": "Preventiva",
+      "topic": "Epidemiologia",
+      "front": "O que mede a especificidade?",
+      "back": "Proporção de não doentes com teste negativo.",
+      "source": "Flashcard inédito de revisão, vinculado aos temas estudados."
+    },
+    {
+      "id": "mr-f9",
+      "area": "Clínica Médica",
+      "topic": "Anemia",
+      "front": "Qual marcador baixo sugere depleção de reservas de ferro?",
+      "back": "Ferritina.",
+      "source": "Flashcard inédito de revisão, vinculado aos temas estudados."
+    },
+    {
+      "id": "mr-f10",
+      "area": "Ginecologia e Obstetrícia",
+      "topic": "Eclâmpsia",
+      "front": "Qual anticonvulsivante é preferido na eclâmpsia?",
+      "back": "Sulfato de magnésio.",
+      "source": "Flashcard inédito de revisão, vinculado aos temas estudados."
+    },
+    {
+      "id": "mr-f11",
+      "area": "Cirurgia",
+      "topic": "Trauma",
+      "front": "Pneumotórax hipertensivo instável: aguardar radiografia?",
+      "back": "Não. Descompressão imediata.",
+      "source": "Flashcard inédito de revisão, vinculado aos temas estudados."
+    },
+    {
+      "id": "mr-f12",
+      "area": "Clínica Médica",
+      "topic": "Nefrologia",
+      "front": "Cilindros hemáticos sugerem hematúria de qual origem?",
+      "back": "Glomerular.",
+      "source": "Flashcard inédito de revisão, vinculado aos temas estudados."
+    }
+  ]
+}</script><script>
+'use strict';const seed=JSON.parse(document.getElementById('seed').textContent);const $=id=>document.getElementById(id);const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const day=(t=Date.now())=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Fortaleza',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t));const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);let S={questions:seed.questions,flashcards:seed.flashcards,attempts:[],reviews:[],schedule:{},favorites:[],goal:30},db=null,tab='home',session=null,fs=null,installPrompt=null,monthOffset=0,detailDate=null,storageOK=true;const tabs=[['home','⌂','Início'],['questions','▤','Questões'],['cards','▱','Cards'],['stats','▥','Análise'],['settings','⚙','Opções']];
+function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open('medresidencia-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('data');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}function dbGet(){return new Promise((resolve,reject)=>{let r=db.transaction('data').objectStore('data').get('state');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}async function persist(){try{if(db){await new Promise((resolve,reject)=>{let t=db.transaction('data','readwrite');t.objectStore('data').put(S,'state');t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error)});}else localStorage.setItem('medresidencia-state',JSON.stringify(S));storageOK=true}catch(e){storageOK=false;alert('Não foi possível salvar. Exporte um backup antes de fechar.')}status()}async function init(){try{db=await openDB();let data=await dbGet();if(data)S=data;else await persist()}catch(e){db=null;try{let data=localStorage.getItem('medresidencia-state');if(data)S=JSON.parse(data);else await persist()}catch(e){storageOK=false}}render()}function status(){$('status').textContent=!storageOK?'⚠ Sem salvamento':navigator.onLine?'● Online':'● Offline';$('status').style.fontSize='12px'}window.addEventListener('online',status);window.addEventListener('offline',status);window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;if(tab==='settings')render()});if(location.protocol==='https:'||location.hostname==='localhost'){navigator.serviceWorker?.register('./sw.js').catch(console.warn)}
+function go(t){if(t!==tab){session=null;fs=null}tab=t;render();window.scrollTo(0,0)}function render(){status();$('nav').innerHTML=tabs.map(([id,i,n])=>`<button class="${tab===id?'active':''}" onclick="go('${id}')"><span>${i}</span>${n}</button>`).join('');$('main').innerHTML=({home,questions,cards,stats,settings})[tab]();}const pct=(a,b)=>b?Math.round(a*100/b):0;const stat=(label,v)=>`<div class="stat"><small>${label}</small><strong>${v}</strong></div>`;const countToday=()=>S.attempts.filter(a=>day(a.time)===day()).length;const dates=()=>new Set([...S.attempts,...S.reviews].map(a=>day(a.time)));function streak(){let d=new Date(day()+'T12:00:00-03:00'),n=0,ds=dates();if(!ds.has(day(d)))d.setUTCDate(d.getUTCDate()-1);while(ds.has(day(d))){n++;d.setUTCDate(d.getUTCDate()-1)}return n}function due(c){return !S.schedule[c.id]||S.schedule[c.id].due<=Date.now()}function home(){let n=countToday(),a=S.attempts.length,ok=S.attempts.filter(x=>x.correct).length;return `<h2>Olá! Vamos estudar?</h2><div class="panel hero"><small>META DE HOJE</small><h2>${n} de ${S.goal} questões</h2><div class="bar"><i style="width:${Math.min(100,pct(n,S.goal))}%"></i></div><div class="line"><small>${pct(n,S.goal)}% da meta</small><small>${streak()} dias seguidos</small></div><button class="full" onclick="go('questions')">Resolver questões</button></div><div class="grid section">${stat('Tentativas acumuladas',a)}${stat('Aproveitamento',a?pct(ok,a)+'%':'—')}${stat('Flashcards revisados',S.reviews.length)}${stat('Dias estudados',dates().size)}</div><div class="panel"><h3>Estudar hoje</h3><div class="line"><div><b>Flashcards</b><br><small>${S.flashcards.filter(due).length} novos ou pendentes</small></div><button class="alt" onclick="go('cards')">Revisar</button></div><div class="line"><div><b>Caderno de erros</b><br><small>${errorIds().size} questões com último erro</small></div><button class="alt" onclick="go('questions');$('mode').value='errors'">Refazer</button></div><div class="line"><div><b>Banco local</b><br><small>${S.questions.length} questões · ${S.flashcards.length} cartões</small></div><button class="ghost" onclick="go('settings')">Importar</button></div></div><div class="notice">Versão inicial · conteúdo de estudo, não substitui protocolos atualizados. Dificuldades são estimadas. Dados salvos neste dispositivo.</div>`}function lastAttempts(){let m=new Map();S.attempts.forEach(a=>m.set(a.qid,a));return m}function errorIds(){return new Set([...lastAttempts()].filter(([id,a])=>!a.correct).map(([id])=>id))}const areas=()=>[...new Set([...S.questions,...S.flashcards].map(q=>q.area))].sort();function sel(label,id,values,first='Todas'){return `<label class="field">${label}<select id="${id}"><option value="">${first}</option>${values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}</select></label>`}function questions(){if(session)return questionView();return `<h2>Questões</h2><div class="panel"><h3>Monte sua sessão</h3>${sel('Grande área','qa',areas())}${sel('Assunto','qt',[...new Set(S.questions.map(q=>q.topic))].sort())}${sel('Dificuldade estimada','qd',[...new Set(S.questions.map(q=>q.difficulty))])}<label class="field">Modo<select id="mode"><option value="new">Não respondidas</option><option value="all">Todas</option><option value="errors">Caderno de erros</option><option value="favorites">Favoritas</option></select></label><label class="field">Quantidade<input id="qty" type="number" min="1" max="500" value="10"></label><label><input type="checkbox" id="exam"> Simulado (gabarito ao final)</label><button class="full" style="margin-top:14px" onclick="startQ()">Iniciar sessão</button><p class="muted" id="qmsg"></p></div><div class="notice">Banco inicial: questões adaptadas de temas enviados e inéditas. Sem atribuição indevida a bancas oficiais. Importe novos pacotes em Opções.</div>`}function shuffle(arr){return arr.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}function startQ(){let a=$('qa').value,t=$('qt').value,d=$('qd').value,m=$('mode').value,n=Math.max(1,Math.min(500,Number($('qty').value)||10)),last=lastAttempts(),items=S.questions.filter(q=>(!a||q.area===a)&&(!t||q.topic===t)&&(!d||q.difficulty===d)&&(m==='all'||m==='new'&&!last.has(q.id)||m==='errors'&&errorIds().has(q.id)||m==='favorites'&&S.favorites.includes(q.id)));if(!items.length){$('qmsg').textContent='Nenhuma questão neste filtro. Altere a seleção ou importe mais.';return}session={items:shuffle(items).slice(0,n),i:0,sel:null,done:false,exam:$('exam').checked,results:[],start:Date.now(),finish:false};render()}function questionView(){let s=session;if(s.finish){let ok=s.results.filter(r=>r.correct).length;return `<h2>Sessão concluída</h2><div class="panel hero"><h2>${ok}/${s.results.length} acertos · ${pct(ok,s.results.length)}%</h2><small>${Math.round((Date.now()-s.start)/60000)} min de sessão</small></div>${s.exam?s.results.map((r,i)=>`<div class="panel"><b>${i+1}. ${esc(s.items[i].stem)}</b>${feedback(s.items[i],r.selected)}</div>`).join(''):''}<button onclick="session=null;render()">Nova sessão</button>`}let q=s.items[s.i];return `<div class="line"><small>Questão ${s.i+1} de ${s.items.length}</small><button class="ghost" onclick="if(confirm('Encerrar sessão? Respostas confirmadas ficam salvas.')){session=null;render()}">Sair</button></div><div class="bar section"><i style="width:${pct(s.i,s.items.length)}%"></i></div><div class="panel"><div class="line"><span class="tag">${esc(q.difficulty)} · estimada</span><button class="ghost" onclick="fav()">${S.favorites.includes(q.id)?'★':'☆'}</button></div><small>${esc(q.area)} · ${esc(q.topic)}</small><p><b>${esc(q.stem)}</b></p>${q.image?`<img alt="Imagem da questão" style="max-width:100%" src="${esc(q.image)}">`:''}${q.options.map((o,i)=>`<button ${s.done?'disabled':''} class="option ${s.sel===i?'selected':''} ${s.done&&!s.exam?(i===q.answer?'correct':i===s.sel?'wrong':''):''}" onclick="session.sel=${i};render()">${String.fromCharCode(65+i)}) ${esc(o)}</button>`).join('')}${s.done&&!s.exam?feedback(q,s.sel):''}${!s.done?`<label class="field">Confiança<select id="confidence"><option>Certeza</option><option>Dúvida</option><option>Eliminação</option><option>Chute</option></select></label><button class="full" ${s.sel===null?'disabled':''} onclick="confirmQ()">Confirmar resposta</button>`:`<button class="full" onclick="nextQ()">${s.i+1===s.items.length?'Finalizar':'Próxima questão'}</button>`}</div>`}function feedback(q,selected){return `<div style="margin:15px 0"><b class="${selected===q.answer?'good':'bad'}">${selected===q.answer?'✓ Você acertou!':'× Você errou.'} Gabarito: ${String.fromCharCode(65+q.answer)}</b><h3>Justificativa</h3><p>${esc(q.explanation||'Comentário ainda não disponível — revisar antes de memorizar.')}</p>${(q.comments||[]).map((c,i)=>`<p><b>${String.fromCharCode(65+i)}.</b> ${esc(c)}</p>`).join('')}<small>${esc(q.source||'Fonte não informada')}</small></div>`}async function fav(){let id=session.items[session.i].id;S.favorites=S.favorites.includes(id)?S.favorites.filter(x=>x!==id):[...S.favorites,id];await persist();render()}async function confirmQ(){let s=session;if(!s||s.done||s.sel===null)return;let q=s.items[s.i],r={id:uid(),qid:q.id,selected:s.sel,correct:s.sel===q.answer,time:Date.now(),confidence:$('confidence').value};s.done=true;S.attempts.push(r);s.results.push(r);await persist();if(s.exam)nextQ();else render()}function nextQ(){let s=session;if(!s.done)return;s.i++;if(s.i>=s.items.length)s.finish=true;else{s.done=false;s.sel=null}render();window.scrollTo(0,0)}
+function cards(){if(fs)return cardView();return `<h2>Flashcards</h2><div class="grid section">${stat('Novos',S.flashcards.filter(c=>!S.schedule[c.id]).length)}${stat('Pendentes',S.flashcards.filter(due).length)}${stat('Revisões feitas',S.reviews.length)}${stat('Total de cartões',S.flashcards.length)}</div><div class="panel">${sel('Área','fa',areas())}${sel('Assunto','ft',[...new Set(S.flashcards.map(c=>c.topic))].sort())}<label class="field">Modo<select id="fm"><option value="due">Novos e pendentes</option><option value="all">Todos os cartões</option></select></label><label class="field">Quantidade<input id="fn" type="number" min="1" max="500" value="20"></label><button class="full" onclick="startF()">Começar revisão</button><p class="muted" id="fmsg"></p></div><div class="panel"><h3>Criar um cartão</h3><label class="field">Área<input id="newarea" type="text" placeholder="Pediatria"></label><label class="field">Assunto<input id="newtopic" type="text"></label><label class="field">Frente<textarea id="front"></textarea></label><label class="field">Verso<textarea id="back"></textarea></label><button onclick="newCard()">Salvar cartão</button></div>`}function startF(){let a=$('fa').value,t=$('ft').value,m=$('fm').value,n=Math.max(1,Math.min(500,Number($('fn').value)||20)),items=S.flashcards.filter(c=>(!a||c.area===a)&&(!t||c.topic===t)&&(m==='all'||due(c)));if(!items.length){$('fmsg').textContent='Nenhum cartão neste filtro.';return}fs={items:shuffle(items).slice(0,n),i:0,flip:false,ratings:[]};render()}function cardView(){let s=fs;if(s.i>=s.items.length)return `<h2>Revisão concluída!</h2><div class="panel hero"><h2>${s.ratings.length} cartões revisados</h2><p>${s.ratings.filter(x=>x!=='Errei').length} lembrados · ${s.ratings.filter(x=>x==='Errei').length} para reforçar</p></div><button onclick="fs=null;render()">Voltar</button>`;let c=s.items[s.i],intervals=interval(c);return `<div class="line"><small>Cartão ${s.i+1}/${s.items.length}</small><button class="ghost" onclick="fs=null;render()">Sair</button></div><div class="panel"><small>${esc(c.area)} · ${esc(c.topic)}</small><div class="flash" role="button" tabindex="0" onclick="fs.flip=!fs.flip;render()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();fs.flip=!fs.flip;render()}"><strong>${esc(s.flip?c.back:c.front)}</strong><small style="margin-top:20px">${s.flip?'Toque para voltar':'Toque para revelar'}</small></div>${s.flip?`<p><small>${esc(c.source||'')}</small></p><p>Como foi sua lembrança?</p><div class="rating">${['Errei','Difícil','Bom','Fácil'].map((r,i)=>`<button onclick="rate(${i})">${r}<br><small style="color:white">${intervals[i]<1?Math.round(intervals[i]*1440)+' min':intervals[i]+' d'}</small></button>`).join('')}</div>`:`<button class="full" style="margin-top:12px" onclick="fs.flip=true;render()">Revelar resposta</button>`}</div>`}function interval(c){let old=S.schedule[c.id]?.interval||0;return [10/1440,Math.max(1,Math.round(old*1.2)),Math.max(2,Math.round(old*2)),Math.max(4,Math.round(old*3))]}async function rate(i){if(!fs||!fs.flip)return;let c=fs.items[fs.i],r=['Errei','Difícil','Bom','Fácil'][i],iv=interval(c)[i];S.schedule[c.id]={due:Date.now()+iv*86400000,interval:iv};S.reviews.push({id:uid(),cid:c.id,rating:r,time:Date.now()});fs.ratings.push(r);fs.i++;fs.flip=false;await persist();render()}async function newCard(){let f=$('front').value.trim(),b=$('back').value.trim();if(!f||!b)return alert('Preencha frente e verso.');S.flashcards.push({id:uid(),area:$('newarea').value.trim()||'Geral',topic:$('newtopic').value.trim()||'Geral',front:f,back:b,source:'Cartão pessoal'});await persist();render()}
+function stats(){let all=S.attempts,ok=all.filter(a=>a.correct).length,uniq=new Set(all.map(a=>a.qid)),qm=new Map(S.questions.map(q=>[q.id,q]));const group=key=>{let g={};for(let a of all){let k=qm.get(a.qid)?.[key]||'Sem classificação';g[k]??=[0,0];g[k][0]++;g[k][1]+=Number(a.correct)}return Object.entries(g).sort((a,b)=>a[1][1]/a[1][0]-b[1][1]/b[1][0]).map(([k,[n,c]])=>`<div class="line"><b>${esc(k)}</b><small>${c}/${n} · ${pct(c,n)}%</small></div><div class="bar"><i style="width:${pct(c,n)}%"></i></div>${n<5?'<small>Amostra pequena</small>':''}`).join('')||'<p class="muted">Responda questões para gerar sua análise.</p>'};let now=new Date(day()+'T12:00:00-03:00'),y=now.getUTCFullYear(),m=now.getUTCMonth()+monthOffset,d=new Date(Date.UTC(y,m,1)),nd=new Date(Date.UTC(y,m+1,0)).getUTCDate(),counts={};for(let a of [...all,...S.reviews])counts[day(a.time)]=(counts[day(a.time)]||0)+1;let label=d.toLocaleDateString('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}),prefix=d.toISOString().slice(0,7);let chosen=detailDate?`<p><b>${esc(detailDate)}</b>: ${all.filter(a=>day(a.time)===detailDate).length} questões · ${S.reviews.filter(a=>day(a.time)===detailDate).length} flashcards.</p>`:'';return `<h2>Seu desempenho</h2><div class="grid section">${stat('Tentativas',all.length)}${stat('Questões diferentes',uniq.size)}${stat('Acertos',ok)}${stat('Erros',all.length-ok)}${stat('Aproveitamento',all.length?pct(ok,all.length)+'%':'—')}${stat('Dias estudados',dates().size)}</div><div class="panel"><div class="line"><button class="ghost" onclick="monthOffset--;detailDate=null;render()">‹</button><b>${label}</b><button class="ghost" onclick="monthOffset++;detailDate=null;render()">›</button></div><div class="cal">${['D','S','T','Q','Q','S','S'].map(x=>`<small>${x}</small>`).join('')}${'<div></div>'.repeat(d.getUTCDay())}${Array.from({length:nd},(_,i)=>{let date=prefix+'-'+String(i+1).padStart(2,'0'),n=counts[date]||0;return `<button class="day ${n>=S.goal?'high':n?'low':'none'}" style="padding:0;min-height:34px" onclick="detailDate='${date}';render()" title="${n} atividades">${i+1}</button>`}).join('')}</div>${chosen}<small>Verde indica atividades (questões + flashcards). Verde escuro: volume igual ou superior à meta numérica.</small></div><div class="panel"><h3>Por grande área</h3>${group('area')}</div><div class="panel"><h3>Por assunto · menores acertos primeiro</h3>${group('topic')}</div><div class="panel"><h3>Por dificuldade</h3>${group('difficulty')}</div><div class="panel"><h3>Últimos 7 dias</h3>${Array.from({length:7},(_,i)=>{let d=new Date(Date.now()-(6-i)*86400000),a=all.filter(x=>day(x.time)===day(d)),c=a.filter(x=>x.correct).length;return `<div class="line"><small>${day(d).slice(5).split('-').reverse().join('/')}</small><b>${a.length} questões</b><small>${a.length?pct(c,a.length)+'%':'—'}</small></div><div class="bar"><i style="width:${pct(c,a.length)}%"></i></div>`}).join('')}</div>`}
+function settings(){return `<h2>Opções e conteúdo</h2><div class="panel"><h3>Seu banco de estudos</h3><p>${S.questions.length} questões · ${S.flashcards.length} flashcards</p><p class="muted">Importe diretamente o ZIP MedResidencia-acervo-convertido (sem descompactar), pacotes JSON ou flashcards TSV exportados do Anki (frente, verso, opcionalmente área e assunto). CSV de questões: area,topic,difficulty,stem,A,B,C,D,E,answer,explanation,source.</p><button class="full" onclick="$('importFile').click()">Importar conteúdo / backup</button><div class="actions"><button class="alt" onclick="exportData()">Exportar backup</button><button class="ghost" onclick="example()">Baixar modelo JSON</button></div><p class="muted">A importação combina conteúdos; um backup completo restaura também o progresso. Mantenha backups fora do navegador.</p></div><div class="panel"><h3>Meta diária de questões</h3><input type="number" id="goal" min="1" max="500" value="${S.goal}"><button style="margin-top:10px" onclick="setGoal()">Salvar meta</button></div><div class="panel"><h3>Instalação e modo offline</h3><p>Em um endereço HTTPS, instale pelo Chrome: menu ⋮ → Instalar aplicativo / Adicionar à tela inicial. Abra uma vez online antes de usar em modo avião.</p>${installPrompt?'<button onclick="installApp()">Instalar MedResidência</button>':''}<p class="muted">${location.protocol==='file:'?'Você abriu um arquivo local. A instalação PWA requer hospedagem HTTPS; o navegador pode restringir o salvamento local.':'O aplicativo armazena conteúdo e progresso localmente. Não há sincronização entre aparelhos.'}</p><button class="ghost" onclick="requestStorage()">Solicitar armazenamento persistente</button></div><div class="panel"><h3>Sobre esta versão</h3><p>Aplicativo independente, sem assinatura ou IA externa. Repetição espaçada adaptativa simples (não FSRS). Conteúdo inicial de estudo; dificuldade estimada. O acervo privado pode ser importado pelo ZIP; os itens antigos não foram revisados clinicamente.</p></div>`}async function setGoal(){S.goal=Math.min(500,Math.max(1,Number($('goal').value)||30));await persist();render()}async function installApp(){if(installPrompt){await installPrompt.prompt();installPrompt=null;render()}}async function requestStorage(){let granted=await navigator.storage?.persist?.();alert(granted?'Armazenamento persistente autorizado.':'Não autorizado ou indisponível. Mantenha backups.')}function saveFile(name,data){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function exportData(){saveFile('medresidencia-backup-'+day()+'.json',{type:'medresidencia-backup',...S})}function example(){saveFile('modelo-medresidencia.json',{questions:[seed.questions[0]],flashcards:[seed.flashcards[0]]})}
+function parseDelimited(str,sep){let rows=[],row=[],field='',quote=false;for(let i=0;i<str.length;i++){let c=str[i];if(c==='"'){if(quote&&str[i+1]==='"'){field+='"';i++}else quote=!quote}else if(!quote&&c===sep){row.push(field);field=''}else if(!quote&&(c==='\n'||c==='\r')){if(c==='\r'&&str[i+1]==='\n')i++;row.push(field);if(row.some(x=>x.trim()))rows.push(row);row=[];field=''}else field+=c}row.push(field);if(row.some(x=>x.trim()))rows.push(row);return rows}function textOnly(s){return new DOMParser().parseFromString(String(s),'text/html').body.textContent.trim()}function normalized(s){return String(s||'').trim().toLocaleLowerCase('pt-BR').replace(/\s+/g,' ')}function validImage(s){return typeof s==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,[a-z0-9+/=]+$/i.test(s)?s:undefined}async function readMedZip(file){const buf=await file.arrayBuffer(),v=new DataView(buf),u=new Uint8Array(buf);let end=-1;for(let i=u.length-22;i>=Math.max(0,u.length-65557);i--){if(v.getUint32(i,true)===0x06054b50){end=i;break}}if(end<0)throw Error('ZIP inválido');const total=v.getUint16(end+10,true),decoder=new TextDecoder(),entries=new Map();let p=v.getUint32(end+16,true);for(let i=0;i<total;i++){if(v.getUint32(p,true)!==0x02014b50)throw Error('Diretório ZIP inválido');const method=v.getUint16(p+10,true),size=v.getUint32(p+20,true),len=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true),name=decoder.decode(u.slice(p+46,p+46+nl));entries.set(name,{method,size,len,off});p+=46+nl+xl+cl}const includeOriginal=confirm('Importar também questões e flashcards antigos com gabarito original, ainda não revisados clinicamente? Cancelar importa somente questões revisadas.');let result={questions:[],flashcards:[]};for(const name of ['questoes_revisadas.json',...(includeOriginal?['questoes_gabarito_original.json','flashcards_antigos.json']:[])]){const e=entries.get(name);if(!e)continue;if(e.len>40*1024*1024||v.getUint32(e.off,true)!==0x04034b50)throw Error('Entrada ZIP inválida');const start=e.off+30+v.getUint16(e.off+26,true)+v.getUint16(e.off+28,true),bytes=u.slice(start,start+e.size);let raw;if(e.method===0)raw=decoder.decode(bytes);else if(e.method===8)raw=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();else throw Error('Compactação incompatível');const data=JSON.parse(raw);for(const q of data.questions||[])result.questions.push(q);for(const c of data.flashcards||[])result.flashcards.push(c)}if(!result.questions.length&&!result.flashcards.length)throw Error('Nenhum pacote compatível encontrado');return result}
+function cleanQ(q){if(!q||typeof q.stem!=='string'||!q.stem.trim()||!Array.isArray(q.options)||q.options.length<2||q.options.length>6||q.options.some(x=>typeof x!=='string'||!x.trim())||!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length)return null;return {id:String(q.id||uid()),area:String(q.area||'Geral'),topic:String(q.topic||'Geral'),difficulty:String(q.difficulty||'Não estimada'),stem:q.stem,options:q.options,answer:q.answer,explanation:String(q.explanation||''),comments:Array.isArray(q.comments)?q.comments.map(String):[],source:String(q.source||'Importação pessoal'),image:validImage(q.image)}}function cleanF(c){if(!c||typeof c.front!=='string'||typeof c.back!=='string'||!c.front.trim()||!c.back.trim())return null;return {id:String(c.id||uid()),area:String(c.area||'Geral'),topic:String(c.topic||'Geral'),front:c.front,back:c.back,source:String(c.source||'Importação pessoal')}}$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let raw=f.name.toLowerCase().endsWith('.zip')?'':(await f.text()).replace(/^\uFEFF/,''),data;if(f.name.toLowerCase().endsWith('.zip'))data=await readMedZip(f);else if(f.name.toLowerCase().endsWith('.json'))data=JSON.parse(raw);else{let sep=f.name.toLowerCase().endsWith('.csv')?(raw.split('\n')[0].includes(';')?';':','):'\t',rows=parseDelimited(raw,sep).filter(r=>!r[0].startsWith('#'));if(!rows.length)throw Error('Arquivo vazio');let h=rows[0].map(x=>x.trim().toLowerCase());if(h.includes('stem')){data={questions:rows.slice(1).map(r=>{let o=Object.fromEntries(h.map((k,i)=>[k,r[i]])),opts=['a','b','c','d','e'].map(k=>o[k]).filter(Boolean);return {...o,options:opts,answer:'ABCDE'.indexOf(String(o.answer||'').trim().toUpperCase())}})}}else{if(['front','frente'].includes(h[0]))rows.shift();data={flashcards:rows.map(r=>({front:textOnly(r[0]),back:textOnly(r[1]||''),area:r[2]||'Geral',topic:r[3]||f.name,source:f.name}))}}}if(data.type==='medresidencia-backup'){if(!confirm('Restaurar backup? Isso substitui o histórico local atual. Exporte antes se necessário.'))return;if(!Array.isArray(data.questions)||!Array.isArray(data.flashcards)||!Array.isArray(data.attempts)||!Array.isArray(data.reviews)||!Array.isArray(data.favorites)||!data.schedule)throw Error('Backup inválido');let qs=data.questions.map(cleanQ),cs=data.flashcards.map(cleanF);if(qs.some(x=>!x)||cs.some(x=>!x))throw Error('Conteúdo inválido no backup');S={questions:qs,flashcards:cs,attempts:data.attempts,reviews:data.reviews,schedule:data.schedule,favorites:data.favorites,goal:Math.max(1,Number(data.goal)||30)};await persist();render();alert('Backup restaurado.');return}let nq=0,nc=0,skip=0;let qkeys=new Set(S.questions.map(q=>normalized(q.stem))),fkeys=new Set(S.flashcards.map(c=>normalized(c.front)+'|'+normalized(c.back))),qids=new Set(S.questions.map(q=>q.id)),fids=new Set(S.flashcards.map(c=>c.id));for(let raw of data.questions||[]){let q=cleanQ(raw);if(!q||qkeys.has(normalized(q.stem))||qids.has(q.id)){skip++;continue}S.questions.push(q);qkeys.add(normalized(q.stem));qids.add(q.id);nq++}for(let raw of data.flashcards||[]){let c=cleanF(raw),k=c?normalized(c.front)+'|'+normalized(c.back):'';if(!c||fkeys.has(k)||fids.has(c.id)){skip++;continue}S.flashcards.push(c);fkeys.add(k);fids.add(c.id);nc++}await persist();render();alert(`${nq} questões e ${nc} cartões importados. ${skip} inválidos ou duplicados ignorados.`)}catch(err){alert('Não foi possível importar: '+err.message)}finally{e.target.value=''}};init();
+</script></body></html>
